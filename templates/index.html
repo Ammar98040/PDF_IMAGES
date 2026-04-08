@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محول الصور الذكي</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>محول الصور</h1>
+            <p>ارفع صورك وحولها إلى ملف PDF أو ZIP بكل سهولة</p>
+        </header>
+
+        <main>
+            <form id="upload-form" enctype="multipart/form-data">
+                <div class="drop-zone" id="drop-zone">
+                    <span class="drop-zone__prompt">اسحب الصور هنا أو اضغط للاختيار</span>
+                    <input type="file" name="images" id="images" multiple accept="image/*" class="drop-zone__input">
+                </div>
+                
+                <div id="preview-container" class="preview-container"></div>
+
+                <div class="options">
+                    <label>اختر التنسيق المطلوب:</label>
+                    <div class="radio-group">
+                        <label>
+                            <input type="radio" name="format" value="pdf" checked>
+                            <span>PDF</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="format" value="zip">
+                            <span>ZIP</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-convert" id="convert-btn">تحويل وتحميل</button>
+            </form>
+            
+            <div id="status" class="status-message"></div>
+        </main>
+
+        <footer>
+            <p>تم التطوير بواسطة مساعدك البرمجي الذكي</p>
+        </footer>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
